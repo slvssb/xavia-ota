@@ -11,15 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
-        with:
-          node-version: 18.x
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
       - name: bun
         run: bun install
         working-directory: ./
       - name: tsc
-        run: npx tsc
+        run: bunx tsc
         working-directory: ./
       - name: Lint
         run: bun run lint
